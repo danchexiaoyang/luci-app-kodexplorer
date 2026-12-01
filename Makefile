@@ -41,7 +41,8 @@ LUCI_DEPENDS:= \
 	+php8-mod-xml \
 	+php8-mod-zip \
 	+php8-pecl-imagick \
-	+php8-pecl-redis \
+	+php8-pecl-redis
+include $(TOPDIR)/feeds/luci/luci.mk
 
 define Package/$(PKG_NAME)/install
 	$(INSTALL_DIR) $(1)/etc/init.d
@@ -50,7 +51,5 @@ define Package/$(PKG_NAME)/install
 	$(INSTALL_DIR) $(1)/etc/uci-defaults
 	$(INSTALL_BIN) ./root/etc/uci-defaults/luci-kodexplorer $(1)/etc/uci-defaults/luci-kodexplorer
 endef
-
-include $(TOPDIR)/feeds/luci/luci.mk
 
 $(eval $(call BuildPackage,$(PKG_NAME)))
